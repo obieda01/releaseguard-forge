@@ -1,0 +1,30 @@
+{
+  "name": "releaseguard-forge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Runs-on-Atlassian Jira Cloud Forge SOC2 CC8.1 & ISO-27001 A.8.32 release readiness auditor (0% fee up to $1M).",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "deploy:dev": "npx @forge/cli deploy",
+    "deploy:prod": "npx @forge/cli deploy -e production"
+  },
+  "dependencies": {
+    "@forge/api": "^5.0.0",
+    "@forge/bridge": "^4.5.0",
+    "@forge/react": "^11.0.0",
+    "@forge/resolver": "^1.6.10",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "js-yaml": "^4.1.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}

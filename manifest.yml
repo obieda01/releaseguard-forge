@@ -1,0 +1,39 @@
+modules:
+  jira:projectPage:
+    - key: releaseguard-project-page
+      title: ReleaseGuard Audit
+      render: native
+      resource: project-page-res
+      resolver:
+        function: main-resolver
+  jira:issuePanel:
+    - key: releaseguard-issue-panel
+      title: ReleaseGuard Readiness
+      render: native
+      resource: issue-panel-res
+      resolver:
+        function: main-resolver
+  jira:workflowValidator:
+    - key: releaseguard-done-validator
+      name: ReleaseGuard SOC2 Compliance Gate
+      description: Blocks transitioning a Jira issue to Done/Released when critical SOC2 CC8.1 / ISO-27001 A.8.32 controls are missing.
+      function: workflow-validator-fn
+  function:
+    - key: main-resolver
+      handler: resolvers/index.handler
+    - key: workflow-validator-fn
+      handler: resolvers/index.validateTransition
+resources:
+  - key: project-page-res
+    path: src/frontend/project-page.tsx
+  - key: issue-panel-res
+    path: src/frontend/issue-panel.tsx
+permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
+    - storage:app
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
