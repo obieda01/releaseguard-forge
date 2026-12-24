@@ -9,6 +9,7 @@ modules:
   jira:issuePanel:
     - key: releaseguard-issue-panel
       title: ReleaseGuard Readiness
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
       render: native
       resource: issue-panel-res
       resolver:
@@ -16,7 +17,8 @@ modules:
   jira:workflowValidator:
     - key: releaseguard-done-validator
       name: ReleaseGuard SOC2 Compliance Gate
-      description: Blocks transitioning a Jira issue to Done/Released when critical SOC2 CC8.1 / ISO-27001 A.8.32 controls are missing.
+      description: Blocks transitioning a Jira issue to Done/Released when critical
+        SOC2 CC8.1 / ISO-27001 A.8.32 controls are missing.
       function: workflow-validator-fn
   function:
     - key: main-resolver
@@ -36,4 +38,4 @@ permissions:
 app:
   runtime:
     name: nodejs22.x
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/f21f2d90-14ac-48f1-91f6-e79ad6d30511
