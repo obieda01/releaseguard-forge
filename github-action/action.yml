@@ -1,6 +1,9 @@
 name: 'ReleaseGuard EU CRA SBOM/VEX Gate'
-description: 'Deterministic EU Cyber Resilience Act (Reg. 2024/2847) CycloneDX/SPDX SBOM, Art. 14 SECURITY.md & VEX release gate with SHA-256 attestation.'
+description: 'EU Cyber Resilience Act (CRA) CycloneDX/SPDX SBOM, Art. 14 SECURITY.md & VEX CI gate with SHA-256 attestation.'
 author: 'ReleaseGuard (obieda01)'
+branding:
+  icon: 'shield'
+  color: 'blue'
 inputs:
   sbom-path:
     description: 'Path to CycloneDX (1.4-1.6) or SPDX (2.2-2.3) JSON SBOM file'

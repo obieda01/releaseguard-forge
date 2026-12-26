@@ -1,0 +1,40 @@
+name: 'ReleaseGuard EU CRA SBOM/VEX Gate'
+description: 'EU Cyber Resilience Act (CRA) CycloneDX/SPDX SBOM, Art. 14 SECURITY.md & VEX CI gate with SHA-256 attestation.'
+author: 'ReleaseGuard (obieda01)'
+branding:
+  icon: 'shield'
+  color: 'blue'
+inputs:
+  sbom-path:
+    description: 'Path to CycloneDX (1.4-1.6) or SPDX (2.2-2.3) JSON SBOM file'
+    required: true
+  security-md-path:
+    description: 'Path to SECURITY.md containing contact & Art. 14 24h/72h ENISA SLA'
+    required: false
+    default: 'SECURITY.md'
+  product-name:
+    description: 'Product name for Annex VII technical attestation'
+    required: false
+    default: ''
+  version:
+    description: 'Release version tag'
+    required: false
+    default: '1.0.0'
+  license-key:
+    description: 'Optional Pro/Org license key for PR-blocking & Annex VII JSON artifact'
+    required: false
+    default: ''
+  fail-on-blocker:
+    description: 'Fail CI step when CRA_BLOCKED_NONCOMPLIANT'
+    required: false
+    default: 'true'
+outputs:
+  verdict:
+    description: 'CRA_READY | CRA_HOLD_WARNING | CRA_BLOCKED_NONCOMPLIANT'
+  score:
+    description: 'Readiness score 0-100'
+  attestation-sha256:
+    description: 'Deterministic SHA-256 attestation hash'
+runs:
+  using: 'node20'
+  main: 'github-action/index.mjs'
